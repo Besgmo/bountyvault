@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" class="booting">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="BountyVault: bounties with the reward locked in a Gno.land realm before work starts. Testnet only." />
+    <link rel="icon" type="image/svg+xml" href="./mark.svg" />
+    <title>BountyVault — funded bounties on Gno.land</title>
+    <style>
+      /* The preloader: the vault wheel lights a spoke at a time, then the page opens from its centre. */
+      @font-face { font-family: 'Display'; src: url('/src/fonts/archivo.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: block; }
+      @property --hole { syntax: '<length>'; inherits: false; initial-value: 0px; }
+      html.booting { overflow: hidden; }
+      html.booting .hero .line > span { animation-play-state: paused; }
+      #boot { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #1a0221; color: #a866ff; }
+      #boot svg { width: min(30vmin, 168px); height: auto; fill: currentColor; overflow: visible; }
+      #boot .boot-wheel { animation: boot-turn 2.4s linear infinite; }
+      #boot .boot-spoke { opacity: 0.16; transition: opacity 240ms ease; }
+      #boot .boot-spoke.on { opacity: 1; }
+      #boot.open { pointer-events: none; -webkit-mask: radial-gradient(circle, transparent var(--hole), #000 calc(var(--hole) + 1px)); mask: radial-gradient(circle, transparent var(--hole), #000 calc(var(--hole) + 1px)); animation: boot-open 700ms cubic-bezier(0.77, 0, 0.175, 1) forwards; }
+      #boot.open svg { animation: boot-go 420ms cubic-bezier(0.77, 0, 0.175, 1) forwards; }
+      #boot .boot-word { position: absolute; left: clamp(16px, 3.4vw, 48px); top: 50%; translate: 0 -50%; display: flex; align-items: baseline; gap: 0.14em; color: #fff; font: 760 clamp(26px, 4.2vw, 56px)/1 'Display', sans-serif; font-stretch: 68%; letter-spacing: -0.008em; }
+      #boot .boot-word i { width: 0.14em; height: 0.14em; border-radius: 50%; background: #a866ff; animation: boot-dot 900ms cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+      #boot .boot-word i:nth-of-type(2) { animation-delay: 130ms; }
+      #boot .boot-word i:nth-of-type(3) { animation-delay: 260ms; }
+      #boot.open .boot-word { animation: boot-fade 160ms forwards; }
+      @keyframes boot-dot { 0%, 60%, 100% { transform: none; opacity: 0.35; } 30% { transform: translateY(-0.26em); opacity: 1; } }
+      @keyframes boot-turn { to { transform: rotate(360deg); } }
+      @keyframes boot-open { to { --hole: 120vmax; } }
+      @keyframes boot-go { to { transform: scale(2) rotate(90deg); opacity: 0; } }
+      @keyframes boot-fade { to { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) {
+        #boot .boot-wheel, #boot.open svg { animation: none; }
+        #boot .boot-word i { animation: none; opacity: 1; }
+        #boot.open { -webkit-mask: none; mask: none; animation: boot-fade 200ms forwards; }
+      }
+    </style>
+    <script>
+      try { const t = localStorage.getItem('bv.theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="boot" role="status" aria-label="Loading BountyVault">
+      <p class="boot-word" aria-hidden="true">Loading<i></i><i></i><i></i></p>
+      <svg viewBox="-50 -50 100 100" aria-hidden="true">
+        <g class="boot-wheel">
+          <g transform="rotate(0)"><g class="boot-spoke"><rect x="-4.2" y="-42" width="8.4" height="27" rx="4.2"/><circle cy="-41.5" r="7.2"/></g></g>
+          <g transform="rotate(45)"><g class="boot-spoke"><rect x="-4.2" y="-42" width="8.4" height="27" rx="4.2"/><circle cy="-41.5" r="7.2"/></g></g>
+          <g transform="rotate(90)"><g class="boot-spoke"><rect x="-4.2" y="-42" width="8.4" height="27" rx="4.2"/><circle cy="-41.5" r="7.2"/></g></g>
+          <g transform="rotate(135)"><g class="boot-spoke"><rect x="-4.2" y="-42" width="8.4" height="27" rx="4.2"/><circle cy="-41.5" r="7.2"/></g></g>
+          <g transform="rotate(180)"><g class="boot-spoke"><rect x="-4.2" y="-42" width="8.4" height="27" rx="4.2"/><circle cy="-41.5" r="7.2"/></g></g>
+          <g transform="rotate(225)"><g class="boot-spoke"><rect x="-4.2" y="-42" width="8.4" height="27" rx="4.2"/><circle cy="-41.5" r="7.2"/></g></g>
+          <g transform="rotate(270)"><g class="boot-spoke"><rect x="-4.2" y="-42" width="8.4" height="27" rx="4.2"/><circle cy="-41.5" r="7.2"/></g></g>
+          <g transform="rotate(315)"><g class="boot-spoke"><rect x="-4.2" y="-42" width="8.4" height="27" rx="4.2"/><circle cy="-41.5" r="7.2"/></g></g>
+          <path d="M0 -20a20 20 0 100 40 20 20 0 100-40zM0 -9a6 6 0 012.6 11.4L5 11H-5l2.4-8.6A6 6 0 010-9z" fill-rule="evenodd"/>
+        </g>
+      </svg>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
