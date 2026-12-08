@@ -25,7 +25,7 @@ Built for the Gnome Tavern Hackathon. An independent project: not made, endorsed
 | Local chain, end to end with signed transactions | 29 of 29 checks pass ([report](docs/local-e2e-report.md)). |
 | Web app `web/` | Done, desktop and phone. 17 unit tests pass. |
 | Onyx testnet deployment | Published on 8 December ([record](docs/mcp-demo.md)). |
-| Adena wallet | Connecting, switching network and posting a bounty done with the real extension. The other steps are tested against a stand-in only. |
+| Adena wallet | Post, apply, assign, submit, accept and cancel signed with the real extension on Onyx ([record](docs/mcp-demo.md#run-on-onyx-8-december-2026)). Disputes and deadline settlements ran in local tests only. |
 | gnomcp | **Not run.** [Setup and CLI fallback](docs/mcp-demo.md). |
 
 Test by test: [docs/acceptance.md](docs/acceptance.md).
