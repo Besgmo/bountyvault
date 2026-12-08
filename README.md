@@ -17,6 +17,15 @@ Built for the Gnome Tavern Hackathon. An independent project: not made, endorsed
 - Hackathon entry: <https://dorahacks.io/build/53727>
 - Realm: [`gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault`](https://onyx.testnets.gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault) on Onyx (`onyx-1`)
 
+## Check it on chain (read only)
+
+- In GnoWeb: [the board](https://onyx.testnets.gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault), [a paid bounty](https://onyx.testnets.gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault:bounty/1), [money rules](https://onyx.testnets.gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault:rules)
+- Read functions that return JSON: `GetBounty`, `ListBounties`, `ListByAccount`, `ListApplications`, `GetActivity`, `Stats`
+
+```bash
+gnokey query vm/qeval -data "gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault.Stats()" -remote https://rpc.onyx.testnets.gno.land:443
+```
+
 ## Status (8 December 2026)
 
 | Part | State |
