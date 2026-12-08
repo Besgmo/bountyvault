@@ -3,9 +3,9 @@
 import { Words } from './motion';
 import { Icon } from './ui';
 
-// Our Build page on DoraHacks, once it is submitted. Until then the banner leads into
-// the project itself.
-const ENTRY = '';
+// Our Build page on DoraHacks and the demo video (recorded on a local test chain).
+const ENTRY = 'https://dorahacks.io/build/53727';
+const VIDEO = 'https://youtu.be/1bXWriF2JyM';
 
 export function HackathonBanner() {
   return (
@@ -14,9 +14,10 @@ export function HackathonBanner() {
       <div className="hack-side" data-reveal>
         <p>BountyVault is our entry in the Gnome Tavern Hackathon on Gno.land: bounties whose reward is locked on chain before the work starts.</p>
         <p className="hack-when">Submissions close 18 December 2026, 01:00 UTC</p>
-        {ENTRY
-          ? <a className="button button-outline" href={ENTRY} target="_blank" rel="noreferrer noopener">Our entry on DoraHacks <Icon name="out" /></a>
-          : <a className="button button-outline" href="#/how">See our project <Icon name="arrow" /></a>}
+        <div className="hack-links">
+          <a className="button button-outline" href={ENTRY} target="_blank" rel="noreferrer noopener">Our entry on DoraHacks <Icon name="out" /></a>
+          <a className="button button-outline" href={VIDEO} target="_blank" rel="noreferrer noopener">Watch the demo <Icon name="out" /></a>
+        </div>
       </div>
     </aside>
   );
