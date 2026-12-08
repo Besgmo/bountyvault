@@ -1,0 +1,20 @@
+# dependencies and build output
+node_modules
+web/dist
+web/dist-demo
+*.tsbuildinfo
+build/
+
+# video: the recorder's working files and the film itself (published separately)
+video/build/
+video/*.mp4
+
+# local notes and design scraps, not part of the project
+PROJECT_STATE.md
+CASE-BRIEF.md
+art/
+
+# videos are published separately
+media/*.mp4
+media/*.srt
+.DS_Store

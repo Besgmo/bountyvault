@@ -1,0 +1,17 @@
+{
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+2%",
+  "scenes": [
+    { "id": "01-title", "text": "BountyVault. Paid before the work starts." },
+    { "id": "02-problem", "text": "Open bounties have one weak spot. You do the work first, and hope the money is there afterwards. BountyVault turns that around: the reward is locked on chain before anyone starts. Every coin you see orbiting the vault is a live bounty." },
+    { "id": "03-flow", "text": "A creator posts a task and funds it in the same transaction. A Gno.land realm holds the coins, not us. Contributors see the locked amount before they spend an evening. The worker hands in a link, and a forty-eight hour review begins. Accepted, or silent: the worker is paid." },
+    { "id": "04-create", "text": "Here it is live, on a local test chain. As the creator, I describe the task, set the reward and choose an arbiter. The arbiter is only called if the two of us disagree. Before signing, I see exactly what will move: the function, the amount and the fee. One signature, and the reward is in the vault, with its block and transaction hash." },
+    { "id": "05-apply", "text": "Now I am a worker. The money is already there, so applying is worth my time. I send a short application." },
+    { "id": "06-assign", "text": "Back as the creator, I pick the applicant. Nothing counts until a block includes it. Then you get the block number and the transaction hash." },
+    { "id": "07-submit", "text": "The worker does the job, and submits a link to the result. That starts a forty-eight hour review for the creator." },
+    { "id": "08-pay", "text": "The creator accepts, and the realm pays the full reward in one transaction. The coins go straight from the realm to the worker. Every step stays in the history, with its block." },
+    { "id": "09-dispute", "text": "If something goes wrong, either side can open a dispute, and the arbiter splits the reward. If the arbiter stays silent, the realm splits it in half. Once a deadline passes, anyone can run the rule. No admin key can take the escrow." },
+    { "id": "10-tech", "text": "Under the hood is a realm written in Gno: public code that anyone can read, covered by twenty-one tests and a full end-to-end run. The same app works on a phone." },
+    { "id": "11-end", "text": "BountyVault. Our entry in the Gnome Tavern Hackathon on Gno.land. Next stop: the Onyx testnet." }
+  ]
+}
