@@ -12,6 +12,8 @@ Built for the Gnome Tavern Hackathon. An independent project: not made, endorsed
 ## Live
 
 - App: <https://bountyvault.quest>
+- Demo video: <https://youtu.be/1bXWriF2JyM> (recorded on a local test chain, before the Onyx deployment)
+- Hackathon entry: <https://dorahacks.io/build/53727>
 - Realm: [`gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault`](https://onyx.testnets.gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault) on Onyx (`onyx-1`)
 
 ## Status (8 December 2026)
