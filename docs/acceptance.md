@@ -21,8 +21,8 @@ State on 8 December 2026. "Contract test" is `scripts/test.sh`; "local run" is
 | B14 | Fallback split after the dispute deadline | pass | contract test |
 | B15 | Bounties do not touch each other's escrow | pass | contract test |
 | B16 | Invalid operations change nothing | pass | contract test, local run |
-| B17 | Onyx end to end with real hashes | **partly** | published; first bounty posted through the app ([record](mcp-demo.md)); apply, assign, submit and pay not run there |
-| B18 | Wallet behaviour | **partly** | unit tests with a stand-in for Adena (network, rejection, pending, error, confirmation); with the real extension: connect, network switch and one signed call |
+| B17 | Onyx end to end with real hashes | pass | post, apply, assign, submit and pay, plus a cancel, through the app ([record](mcp-demo.md#run-on-onyx-8-december-2026)) |
+| B18 | Wallet behaviour | **partly** | unit tests with a stand-in for Adena (network, rejection, pending, error, confirmation); with the real extension: connect, network switch and the seven signed calls of the Onyx run; rejection and error cases not tried there |
 
 M01–M04: [mcp-demo.md](mcp-demo.md).
 

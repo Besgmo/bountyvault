@@ -7,7 +7,7 @@
 |---|---|
 | M01 `gno_status` confirms `onyx-1`; the package is `live` and readable | Incomplete. The chain id was confirmed with a plain RPC query; the package was published with `gnokey` and is readable over RPC. |
 | M02 Local source matches the published package | Incomplete: not compared with gnomcp. |
-| M03 Recorded escrow states and transaction hashes on Onyx | Incomplete: publishing and the first bounty are recorded below; the rest of the journey is not run. |
+| M03 Recorded escrow states and transaction hashes on Onyx | Recorded below. Signed in Adena through the app and read back with `gnokey`, not with gnomcp. |
 | M04 README has MCP setup and CLI fallback | Written in the README; the MCP side is unverified until the server is run. |
 
 ## Setup (not yet performed)
@@ -30,6 +30,20 @@ amount, and broadcast only after the developer's approval.
 | Creator / worker / arbiter (public addresses) | `g1cplsmt0h7vr8rsluexq4y8j6gghx930ypjmezg` / `g1m8sx9zlhls2w2yrmqk8wm0dkgd5x43uldu4wcm` / `g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx` |
 | Realm path | `gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault` |
 | Deploy transaction | `PJS7N2WUJOxgnASeUxTLIfa29JNEH5jhoubpeIvVQt0=` (block 1713508), with `gnokey` |
-| Create / apply / assign / submit / approve transactions | Create: `ghcEfcGcQgSbTrPENNOUvHpbEUZ/2XZfRK1h/b88C54=` (block 1713857), signed in Adena. The others are not run. |
-| Bounty status and escrow after approval | |
-| Balances before and after | |
+| Create / apply / assign / submit / approve transactions | See the run below. |
+| Bounty status and escrow after approval | #1 `Paid`, escrow 0, 1,000,000 ugnot to the worker. #2 `Cancelled`, escrow 0, 1,000,000 ugnot back to the creator. |
+| Balances before and after | Not recorded. |
+
+## Run on Onyx, 8 December 2026
+
+Two test accounts of the team, each call signed in Adena on <https://bountyvault.quest>.
+
+| Bounty | Call | Block | Transaction |
+|---|---|---|---|
+| #1 | `CreateBounty` | 1713857 | `ghcEfcGcQgSbTrPENNOUvHpbEUZ/2XZfRK1h/b88C54=` |
+| #1 | `Apply` | 1714935 | `/D2pc3Mh0crf6dznWbOovXTNBIrT8tOCXErd/PsXwkI=` |
+| #1 | `AssignWorker` | 1714975 | `cPsNU2Uh7N+LZVFVyAIcCuXBehqdfHB4h9tA+QszBNI=` |
+| #1 | `SubmitWork` | 1715108 | `FSbET3j73IhiCTPLHgFxH4UPbLajwGWmtQaRu4mZUuY=` |
+| #1 | `ApproveWork` | 1715177 | `ZAjFbaqq92uKRR2sjH7l45KcxLF8ePXKUmNAEwjpfUw=` |
+| #2 | `CreateBounty` | 1714996 | `UOcF+mO59Gh/c5WJ5ceoR+thlEoHOhQAa0mt1Zp5V1Q=` |
+| #2 | `CancelOpenBounty` | 1715009 | `Z4bHmZq4DM+E7NChBbwFlz52L67TlTWTIQ68snzSdLw=` |
