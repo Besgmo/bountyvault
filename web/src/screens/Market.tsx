@@ -104,9 +104,9 @@ export function Market({ query, onQuery }: { query: string; onQuery: (value: str
             {phone && <div className="phone-tools"><ThemeButton /><AccountMenu bare /></div>}
           </div>
           <p className="phone-label">Locked in escrow</p>
-          <p className="phone-balance"><Count value={escrowed} /><span>test GNOT</span></p>
+          <p className="phone-balance"><Count value={escrowed} /><span>GNOT</span></p>
           {phone && <div className="phone-vault"><Suspense fallback={null}><HeroScene compact /></Suspense></div>}
-          <p className="phone-change">{plural(live.length, 'live bounty').replace('bountys', 'bounties')} · {paidOut} test GNOT paid out</p>
+          <p className="phone-change">{plural(live.length, 'live bounty').replace('bountys', 'bounties')} · {paidOut} GNOT paid out</p>
           <div className="phone-actions">
             <a href="#/new"><Icon name="plus" /> Post bounty</a>
             <a href="#/work"><Icon name="check" /> My work</a>
@@ -135,7 +135,7 @@ export function Market({ query, onQuery }: { query: string; onQuery: (value: str
                 <a href={`#/b/${b.id}`}>
                   <CatTile category={b.category} bounty={b.id} />
                   <span className="feed-main"><strong>{b.title}</strong><span>{b.closedAt ? moneyState(b) : dueWords(b)}</span></span>
-                  <span className="feed-value">{gnot(b.reward)}<small>test GNOT</small></span>
+                  <span className="feed-value">{gnot(b.reward)}<small>GNOT</small></span>
                 </a>
               </li>
             ))}
@@ -159,7 +159,7 @@ export function Market({ query, onQuery }: { query: string; onQuery: (value: str
         </div>
         <div className="hero-foot" data-reveal>
           <p className="hero-live">
-            <b><Count value={escrowed} /> test GNOT</b> sits in the vault right now, one coin for each of {plural(live.length, 'live bounty').replace('bountys', 'bounties')}. Drag the wheel, pick a coin.
+            <b><Count value={escrowed} /> GNOT</b> sits in the vault right now, one coin for each of {plural(live.length, 'live bounty').replace('bountys', 'bounties')}. Drag the wheel, pick a coin.
           </p>
           <div className="hero-actions">
             <a className="button button-outline" href="#bounties" onClick={(e) => { e.preventDefault(); setGroup('open'); document.getElementById('bounties')?.scrollIntoView({ behavior: 'smooth' }); }}>See {plural(open.length, 'open task')}</a>
@@ -222,7 +222,7 @@ export function Market({ query, onQuery }: { query: string; onQuery: (value: str
                   <time title={stamp(m.at)}>{day(m.at)}</time>
                   <span className="ledger-word">{m.word}</span>
                   <span className="ledger-title">{m.b.title}</span>
-                  <span className={m.gain ? 'ledger-value gain' : 'ledger-value'}>{m.value} <small>test GNOT</small></span>
+                  <span className={m.gain ? 'ledger-value gain' : 'ledger-value'}>{m.value} <small>GNOT</small></span>
                 </a>
               </li>
             ))}

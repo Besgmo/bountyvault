@@ -1,4 +1,4 @@
-// Where the app reads and signs. Onyx is the default; scripts set the local
+// Where the app reads and signs. Mainnet is the default; scripts set the local
 // chain's values. Nothing here is secret.
 const env = import.meta.env;
 
@@ -13,11 +13,11 @@ export interface Config {
 }
 
 export const CONFIG: Config = {
-  chainId: env.VITE_CHAIN_ID || 'onyx-1',
-  chainName: env.VITE_CHAIN_NAME || 'Onyx testnet',
-  rpc: env.VITE_RPC_URL || 'https://rpc.onyx.testnets.gno.land:443',
-  gnoweb: env.VITE_GNOWEB_URL || 'https://onyx.testnets.gno.land',
-  realm: env.VITE_REALM_PATH || 'gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault', // the Onyx deployment
+  chainId: env.VITE_CHAIN_ID || 'gnoland-1',
+  chainName: env.VITE_CHAIN_NAME || 'Gno.land mainnet',
+  rpc: env.VITE_RPC_URL || 'https://rpc.gno.land:443',
+  gnoweb: env.VITE_GNOWEB_URL || 'https://gno.land',
+  realm: env.VITE_REALM_PATH || 'gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault', // the mainnet deployment
   devSigner: false,
   demo: env.VITE_DEMO === '1',
 };
@@ -72,7 +72,7 @@ export const GAS: Record<string, number> = {
   FinalizeReview: 25_000_000,
   FinalizeDispute: 28_000_000,
 };
-/** Onyx gas price: 1 ugnot per 1000 gas. */
+/** Gas price: 1 ugnot per 1000 gas. */
 export const feeFor = (func: string) => Math.ceil((GAS[func] ?? 30_000_000) / 1000);
 /** Largest storage deposit measured per call on the local chain, in ugnot. */
 export const STORAGE: Record<string, number> = { CreateBounty: 1_100_000, Apply: 400_000, AssignWorker: 370_000 };

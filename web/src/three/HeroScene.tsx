@@ -42,7 +42,7 @@ export default function HeroScene({ coins = [], compact = false, violet = false 
 
     const top = Math.max(1, ...data.current.map((c) => c.units));
     const orbit = data.current.slice(0, 9).map((c) => {
-      const mesh = coin(9 + 7 * Math.sqrt(c.units / top), c.value, 'test GNOT');
+      const mesh = coin(9 + 7 * Math.sqrt(c.units / top), c.value, 'GNOT');
       mesh.userData = c;
       rig.add(mesh);
       return mesh;
@@ -235,7 +235,7 @@ export default function HeroScene({ coins = [], compact = false, violet = false 
       {hot && (
         <a ref={tip} className="coin-tip" href={`#/b/${hot.id}`}>
           <strong>{hot.title}</strong>
-          <span>{hot.value} test GNOT · {hot.note}</span>
+          <span>{hot.value} GNOT · {hot.note}</span>
         </a>
       )}
     </div>

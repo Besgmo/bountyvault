@@ -16,7 +16,7 @@ const COPY: Record<View, { title: string; lead: string; empty: string }> = {
 
 function nextStep(b: BountySummary, view: View, me: string): string {
   const left = (at: number) => (at > b.now ? `${span(at - b.now)} left` : 'time passed');
-  if (b.status === 'Paid' || b.status === 'Settled') return view === 'created' ? `${gnot(b.workerPayout)} test GNOT paid` : view === 'work' ? (b.worker === me ? `You received ${gnot(b.workerPayout)} test GNOT` : 'Went to another applicant') : 'Closed';
+  if (b.status === 'Paid' || b.status === 'Settled') return view === 'created' ? `${gnot(b.workerPayout)} GNOT paid` : view === 'work' ? (b.worker === me ? `You received ${gnot(b.workerPayout)} GNOT` : 'Went to another applicant') : 'Closed';
   if (b.status === 'Refunded' || b.status === 'Cancelled') return 'Closed, creator refunded';
   if (view === 'created') {
     if (b.status === 'Open') return b.applications ? `Pick a worker, ${left(b.workDeadline)}` : `Waiting for applicants, ${left(b.workDeadline)}`;

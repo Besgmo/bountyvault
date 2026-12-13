@@ -67,7 +67,7 @@ export function Ticker({ items }: { items: BountySummary[] }) {
                 <a className="tick" href={`#/b/${b.id}`} tabIndex={half === 0 && i < items.length ? 0 : -1}>
                   <span className="tick-coin"><Mark size={24} /></span>
                   <span className="tick-what"><strong>{b.title}</strong><small>{categoryLabel(b.category)} · {plural(b.applications, 'applicant')}</small></span>
-                  <span className="tick-money"><b>{gnot(b.reward)}</b><small>test GNOT</small></span>
+                  <span className="tick-money"><b>{gnot(b.reward)}</b><small>GNOT</small></span>
                   <span className="tick-cta">Apply</span>
                 </a>
               </li>

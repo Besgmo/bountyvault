@@ -69,7 +69,7 @@ export function Create() {
     args: [title.trim(), category, description.trim(), String(amount), arbiter.trim(), String(dueAt)],
     send: amount!,
     title: 'Fund and publish',
-    summary: `${gnot(amount!)} test GNOT moves into the realm now. The reward, deadline, arbiter and rules cannot be changed afterwards.`,
+    summary: `${gnot(amount!)} GNOT moves into the realm now. The reward, deadline, arbiter and rules cannot be changed afterwards.`,
     done: 'Funded and published.',
   });
 
@@ -106,7 +106,7 @@ export function Create() {
             <textarea rows={6} value={description} onChange={(e) => setDescription(e.target.value)} placeholder={'What to make.\nAccepted when: …'} />
           </Field>
           <div className="form-row">
-            <Field label="Reward (test GNOT)" error={errors.reward}>
+            <Field label="Reward (GNOT)" error={errors.reward}>
               <input inputMode="decimal" value={reward} onChange={(e) => setReward(e.target.value)} />
             </Field>
             <Field group label="Work deadline (your time)" error={errors.due} hint={dueAt ? `${stamp(dueAt)}, in ${span(dueAt - now)}` : undefined}>
@@ -127,9 +127,9 @@ export function Create() {
           </Field>
           <label className="check">
             <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
-            <span>I have read the rules on the right. If my arbiter stays silent, the worker gets {half} and I get {rest} test GNOT.</span>
+            <span>I have read the rules on the right. If my arbiter stays silent, the worker gets {half} and I get {rest} GNOT.</span>
           </label>
-          <button className="button button-plum button-wide" disabled={!complete} type="submit"><Icon name="lock" /> Review and fund {amount ? `${gnot(amount)} test GNOT` : ''}</button>
+          <button className="button button-plum button-wide" disabled={!complete} type="submit"><Icon name="lock" /> Review and fund {amount ? `${gnot(amount)} GNOT` : ''}</button>
         </form>
 
         <aside className="create-side" ref={pin}>
@@ -145,7 +145,7 @@ export function Create() {
             <Suspense fallback={<div className="scene scene-coin" />}>
               <CoinScene value={amount ? gnot(amount) : '0'} />
             </Suspense>
-            <p className="ticket-money"><Icon name="lock" size={14} /> {amount ? gnot(amount) : '0'} test GNOT locked on publish</p>
+            <p className="ticket-money"><Icon name="lock" size={14} /> {amount ? gnot(amount) : '0'} GNOT locked on publish</p>
           </section>
           <section className="card">
             <h2>Where the money can go</h2>
@@ -161,9 +161,9 @@ export function Create() {
           <section className="card costs">
             <h2>You will sign</h2>
             <dl>
-              <div><dt>Reward, held by the realm</dt><dd>{amount ? `${gnot(amount)} test GNOT` : '—'}</dd></div>
-              <div><dt>Network fee, at most</dt><dd>{gnot(fee)} test GNOT</dd></div>
-              <div><dt>Storage deposit, about</dt><dd>{gnot(deposit)} test GNOT</dd></div>
+              <div><dt>Reward, held by the realm</dt><dd>{amount ? `${gnot(amount)} GNOT` : '—'}</dd></div>
+              <div><dt>Network fee, at most</dt><dd>{gnot(fee)} GNOT</dd></div>
+              <div><dt>Storage deposit, about</dt><dd>{gnot(deposit)} GNOT</dd></div>
             </dl>
             <p className="muted small">On {CONFIG.chainName}. No platform fee. The storage deposit is Gno’s charge for keeping the record on chain.</p>
           </section>

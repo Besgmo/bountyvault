@@ -28,7 +28,7 @@ func Render(path string) string {
 func renderHome() string {
 	var out strings.Builder
 	out.WriteString("# BountyVault\n\n")
-	out.WriteString("Rewards are paid into this realm before work starts. Test GNOT on a testnet only.\n\n")
+	out.WriteString("Rewards are paid into this realm before work starts. Unaudited hackathon build: use small amounts.\n\n")
 	out.WriteString("**Held in escrow:** " + gnot(escrowed) + "  \n")
 	out.WriteString("**Paid to workers:** " + gnot(paidOut) + "  \n")
 	out.WriteString("**Bounties:** " + idString(lastID) + " (open: " + strconv.Itoa(countOf(StatusOpen)) + ")\n\n")
@@ -67,7 +67,7 @@ func renderRules() string {
 		"- Arbiter silent for 48 hours: the worker receives half, rounded down, and the creator the rest.\n" +
 		"- A deadline does not run by itself: someone calls `FinalizeExpired`, `FinalizeReview` or `FinalizeDispute`, and anyone may.\n" +
 		"- There is no administrator and no fee.\n\n" +
-		"The realm cannot judge the quality of work. This is a testnet hackathon build, not audited.\n\n" +
+		"The realm cannot judge the quality of work. This is a hackathon build, not audited: use small amounts.\n\n" +
 		"[Back to the board](./bountyvault)\n"
 }
 

@@ -5,7 +5,7 @@ import { coin, easeOut } from './parts';
 import { play } from './play';
 import { createStage } from './stage';
 
-export default function CoinScene({ value, unit = 'test GNOT' }: { value: string; unit?: string }) {
+export default function CoinScene({ value, unit = 'GNOT' }: { value: string; unit?: string }) {
   const host = useRef<HTMLDivElement>(null);
   const text = useRef({ value, unit, changed: 0 });
   const apply = useRef<(() => void) | null>(null);

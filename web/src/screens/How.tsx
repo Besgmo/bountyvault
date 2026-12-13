@@ -38,7 +38,7 @@ export function How() {
         <section className="card">
           <h2><Icon name="alert" /> What it cannot do</h2>
           <p>The realm cannot judge whether a design or a pull request is good. That is the creator’s call, then the arbiter’s. The half-and-half fallback is a compromise for this version, not a fair court.</p>
-          <p>This is a hackathon build on a testnet. It has not been audited and must not hold real money.</p>
+          <p>This is a hackathon build on Gno.land mainnet, so GNOT here is real money. It has not been audited: use small amounts only.</p>
         </section>
         <section className="card">
           <h2><Icon name="lock" /> Check it yourself</h2>

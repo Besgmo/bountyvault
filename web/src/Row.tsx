@@ -20,7 +20,7 @@ export function Row({ b, next, order = 0 }: { b: BountySummary; next?: string; o
         <span className="row-status"><StatusBadge status={b.status} /></span>
         <span className="row-money">
           <b>{gnot(b.reward)}</b>
-          <small>test GNOT · {moneyState(b)}</small>
+          <small>GNOT · {moneyState(b)}</small>
         </span>
         <span className="row-go" aria-hidden="true"><Icon name="arrow" size={20} /></span>
       </a>

@@ -52,9 +52,9 @@ export function TxSheet() {
                 <div><dt>Network</dt><dd>{CONFIG.chainName} <span className="mono muted">{CONFIG.chainId}</span></dd></div>
                 <div><dt>Function</dt><dd className="mono">{intent.func}</dd></div>
                 <div><dt>Signer</dt><dd className="mono">{wallet.address ? short(wallet.address) : 'not connected'}</dd></div>
-                <div className="strong"><dt>Coins sent</dt><dd>{intent.send ? `${gnot(intent.send)} test GNOT` : 'none'}</dd></div>
-                <div><dt>Network fee, at most</dt><dd>{gnot(feeFor(intent.func))} test GNOT</dd></div>
-                <div><dt>Storage deposit, about</dt><dd>{gnot(storageFor(intent.func))} test GNOT</dd></div>
+                <div className="strong"><dt>Coins sent</dt><dd>{intent.send ? `${gnot(intent.send)} GNOT` : 'none'}</dd></div>
+                <div><dt>Network fee, at most</dt><dd>{gnot(feeFor(intent.func))} GNOT</dd></div>
+                <div><dt>Storage deposit, about</dt><dd>{gnot(storageFor(intent.func))} GNOT</dd></div>
               </dl>
               {tx.phase === 'rejected' && <Notice tone="warn">{tx.reason}</Notice>}
               {tx.phase === 'failed' && <Notice tone="error"><strong>It did not go through.</strong> {tx.reason}{tx.hash && <span className="mono wrap"> Hash {tx.hash}</span>}</Notice>}

@@ -15,7 +15,7 @@ function adena(over: { chainId?: string; establish?: object; contract?: object }
   const fake = {
     calls,
     AddEstablish: async () => { calls.push({ name: 'AddEstablish' }); return over.establish ?? { status: 'success' }; },
-    GetAccount: async () => { calls.push({ name: 'GetAccount' }); return { status: 'success', data: { address: me, chainId: over.chainId ?? 'onyx-1' } }; },
+    GetAccount: async () => { calls.push({ name: 'GetAccount' }); return { status: 'success', data: { address: me, chainId: over.chainId ?? CONFIG.chainId } }; },
     DoContract: async (value: any) => { calls.push({ name: 'DoContract', value }); return over.contract ?? { status: 'success', data: { hash: 'AAAA=' } }; },
   };
   (globalThis as any).window = { adena: fake };
@@ -48,7 +48,7 @@ test('a declined connection stays disconnected and explains why', async () => {
 });
 
 test('on another network nothing is signed', async () => {
-  const wallet = adena({ chainId: 'gnoland-1' });
+  const wallet = adena({ chainId: 'onyx-1' }); // the testnet, not the configured chain
   assert.equal(await connect(), false);
   assert.equal(walletStore.get().phase, 'wrongNetwork');
   propose(intent);
@@ -79,7 +79,7 @@ test('success is shown only once the transaction is in a block', async () => {
   assert.equal(txStore.get().height, 42);
   assert.equal(txStore.get().hash, 'AAAA=');
   const sent = wallet.calls.find((c) => c.name === 'DoContract')!.value;
-  assert.equal(sent.networkInfo.chainId, 'onyx-1');
+  assert.equal(sent.networkInfo.chainId, 'gnoland-1');
   assert.deepEqual(sent.messages[0].value, { caller: me, send: '', pkg_path: CONFIG.realm, func: 'ApproveWork', args: ['7'] });
 });
 

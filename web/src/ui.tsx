@@ -85,7 +85,7 @@ export function Amount({ value, size = 'm' }: { value: string | bigint; size?: '
   return (
     <span className={`amount amount-${size}`}>
       <span className="amount-n">{gnot(value)}</span>
-      <span className="amount-u">test GNOT</span>
+      <span className="amount-u">GNOT</span>
     </span>
   );
 }

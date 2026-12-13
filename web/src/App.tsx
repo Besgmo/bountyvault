@@ -214,7 +214,7 @@ function Footer() {
             {CONFIG.realm ? <CopyText value={CONFIG.realm} label="realm path" /> : <span>Not deployed</span>}
             <span>Chain ID {CONFIG.chainId}</span>
           </div>
-          <p className="foot-note">{CONFIG.demo && 'A preview with sample data: nothing here is on a public network, and signing is off. '}Test GNOT has no value. The contract is not audited: do not use it with real funds.</p>
+          <p className="foot-note">{CONFIG.demo && 'A preview with sample data: nothing here is on a public network, and signing is off. '}GNOT here is real money. The contract is not audited: use small amounts only.</p>
         </section>
         <dl className="foot-block foot-rules" data-reveal>
           <div><dt>of the reward is locked when a task is posted</dt><dd>100%</dd></div>

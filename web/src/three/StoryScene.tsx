@@ -152,7 +152,7 @@ export default function StoryScene({ progress, amount, locked }: { progress: Ref
     hinge.add(door);
     safe.add(hinge);
 
-    const money = coin(21, amount, 'test GNOT', ACCENT); // the reward the story follows
+    const money = coin(21, amount, 'GNOT', ACCENT); // the reward the story follows
     const work = sheet();
     world.add(money, work);
 

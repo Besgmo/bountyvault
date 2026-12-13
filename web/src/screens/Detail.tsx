@@ -133,7 +133,7 @@ function VaultPanel({ b }: { b: Bounty }) {
       <div className="vault-3d" aria-hidden="true"><Suspense fallback={null}><HeroScene compact violet /></Suspense></div>
       <p className="vault-label"><Icon name={held ? 'lock' : 'check'} size={15} /> {held ? 'Locked in escrow' : 'Paid out of escrow'}</p>
       <Amount value={held ? b.escrow : b.reward} size="xl" />
-      <div className="split" role="img" aria-label={`Held ${gnot(b.escrow)}, to worker ${gnot(b.workerPayout)}, to creator ${gnot(b.creatorRefund)} test GNOT`}>
+      <div className="split" role="img" aria-label={`Held ${gnot(b.escrow)}, to worker ${gnot(b.workerPayout)}, to creator ${gnot(b.creatorRefund)} GNOT`}>
         <span className="split-held" style={{ width: `${pct(b.escrow)}%` }} />
         <span className="split-worker" style={{ width: `${pct(b.workerPayout)}%` }} />
         <span className="split-creator" style={{ width: `${pct(b.creatorRefund)}%` }} />
@@ -190,7 +190,7 @@ function Applicant({ a, b, me }: { a: Application; b: Bounty; me: string }) {
         <button className="button button-small" onClick={() => propose({
           func: 'AssignWorker', args: [String(b.id), a.applicant], send: 0n,
           title: 'Assign this worker',
-          summary: `${short(a.applicant)} gets bounty #${b.id}. You can no longer cancel it; the reward stays ${gnot(b.reward)} test GNOT.`,
+          summary: `${short(a.applicant)} gets bounty #${b.id}. You can no longer cancel it; the reward stays ${gnot(b.reward)} GNOT.`,
           done: 'Worker assigned.',
         })}>Assign</button>
       )}
@@ -270,8 +270,8 @@ function Actions({ b, me, applied }: { b: Bounty; me: string; applied: boolean }
     ));
   }
   if (b.status === 'Open' && isCreator) {
-    blocks.push(simple('cancel', 'Cancel and refund', `Returns ${gnot(b.reward)} test GNOT to you. Possible only before you assign a worker.`,
-      { func: 'CancelOpenBounty', args: [id], send: 0n, title: 'Cancel this bounty', summary: `The whole reward, ${gnot(b.reward)} test GNOT, returns to you and the bounty closes for good.`, done: 'Cancelled and refunded.' }, 'button button-line'));
+    blocks.push(simple('cancel', 'Cancel and refund', `Returns ${gnot(b.reward)} GNOT to you. Possible only before you assign a worker.`,
+      { func: 'CancelOpenBounty', args: [id], send: 0n, title: 'Cancel this bounty', summary: `The whole reward, ${gnot(b.reward)} GNOT, returns to you and the bounty closes for good.`, done: 'Cancelled and refunded.' }, 'button button-line'));
   }
   if (b.status === 'Assigned' && isWorker && before(b.workDeadline)) {
     blocks.push(
@@ -288,8 +288,8 @@ function Actions({ b, me, applied }: { b: Bounty; me: string; applied: boolean }
   }
   if (b.status === 'Submitted' && before(b.reviewDeadline)) {
     if (isCreator) {
-      blocks.push(simple('approve', `Accept and pay ${gnot(b.reward)} test GNOT`, 'Sends the whole reward to the worker. This cannot be undone.',
-        { func: 'ApproveWork', args: [id], send: 0n, title: 'Accept the work and pay', summary: `${gnot(b.reward)} test GNOT goes to ${short(b.worker)}. The bounty becomes Paid and cannot be reopened.`, done: 'Paid to the worker.' }, 'button button-plum'));
+      blocks.push(simple('approve', `Accept and pay ${gnot(b.reward)} GNOT`, 'Sends the whole reward to the worker. This cannot be undone.',
+        { func: 'ApproveWork', args: [id], send: 0n, title: 'Accept the work and pay', summary: `${gnot(b.reward)} GNOT goes to ${short(b.worker)}. The bounty becomes Paid and cannot be reopened.`, done: 'Paid to the worker.' }, 'button button-plum'));
     }
     if (isCreator || isWorker) {
       blocks.push(
@@ -312,7 +312,7 @@ function Actions({ b, me, applied }: { b: Bounty; me: string; applied: boolean }
     const rest = ok ? BigInt(b.reward) - w : 0n;
     blocks.push(
       <div className="action" key="resolve">
-        <Field label="Worker receives (test GNOT)" hint={ok ? `Creator receives ${gnot(rest)}` : undefined} error={ok ? undefined : `Enter 0 to ${gnot(b.reward)}`}>
+        <Field label="Worker receives (GNOT)" hint={ok ? `Creator receives ${gnot(rest)}` : undefined} error={ok ? undefined : `Enter 0 to ${gnot(b.reward)}`}>
           <input inputMode="decimal" value={toWorker} onChange={(e) => setToWorker(e.target.value)} />
         </Field>
         <input type="range" aria-label="Share to the worker" min={0} max={100} value={ok ? Number((w * 100n) / BigInt(b.reward)) : 50}
@@ -322,7 +322,7 @@ function Actions({ b, me, applied }: { b: Bounty; me: string; applied: boolean }
         </Field>
         <button className="button button-plum" disabled={!ok || !text.trim() || text.length > 500} onClick={() => propose({
           func: 'ResolveDispute', args: [id, String(w), text.trim()], send: 0n, title: 'Decide the dispute',
-          summary: `${gnot(w!)} test GNOT to the worker and ${gnot(rest)} to the creator, in one transaction. Final.`, done: 'Dispute decided and paid out.',
+          summary: `${gnot(w!)} GNOT to the worker and ${gnot(rest)} to the creator, in one transaction. Final.`, done: 'Dispute decided and paid out.',
         })}>Split and pay</button>
       </div>,
     );
@@ -331,15 +331,15 @@ function Actions({ b, me, applied }: { b: Bounty; me: string; applied: boolean }
   // Anyone can run the rule that applies after a deadline.
   if ((b.status === 'Open' || b.status === 'Assigned') && !before(b.workDeadline)) {
     blocks.push(simple('expired', 'Refund the creator', 'The work deadline has passed. Anyone can run this rule.',
-      { func: 'FinalizeExpired', args: [id], send: 0n, title: 'Refund after the deadline', summary: `${gnot(b.reward)} test GNOT returns to the creator.`, done: 'Refunded.' }));
+      { func: 'FinalizeExpired', args: [id], send: 0n, title: 'Refund after the deadline', summary: `${gnot(b.reward)} GNOT returns to the creator.`, done: 'Refunded.' }));
   }
   if (b.status === 'Submitted' && !before(b.reviewDeadline)) {
     blocks.push(simple('review', 'Release the reward', 'The review period ended without a dispute. Anyone can run this rule.',
-      { func: 'FinalizeReview', args: [id], send: 0n, title: 'Release after review', summary: `${gnot(b.reward)} test GNOT goes to the worker.`, done: 'Released to the worker.' }, 'button button-plum'));
+      { func: 'FinalizeReview', args: [id], send: 0n, title: 'Release after review', summary: `${gnot(b.reward)} GNOT goes to the worker.`, done: 'Released to the worker.' }, 'button button-plum'));
   }
   if (b.status === 'Disputed' && !before(b.disputeDeadline)) {
     blocks.push(simple('fallback', 'Apply the fallback split', 'The arbiter did not decide in time. Anyone can run this rule.',
-      { func: 'FinalizeDispute', args: [id], send: 0n, title: 'Fallback split', summary: `${gnot(BigInt(b.reward) / 2n)} test GNOT to the worker, ${gnot(BigInt(b.reward) - BigInt(b.reward) / 2n)} to the creator.`, done: 'Split by the rule.' }));
+      { func: 'FinalizeDispute', args: [id], send: 0n, title: 'Fallback split', summary: `${gnot(BigInt(b.reward) / 2n)} GNOT to the worker, ${gnot(BigInt(b.reward) - BigInt(b.reward) / 2n)} to the creator.`, done: 'Split by the rule.' }));
   }
 
   if (!blocks.length) {
