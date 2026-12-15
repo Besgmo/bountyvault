@@ -11,24 +11,27 @@ Built for the Gnome Tavern Hackathon. An independent project: not made, endorsed
 
 ## Live
 
-- App: <https://bountyvault.quest> (reads and signs on the Onyx testnet until the mainnet realm is enabled)
+- App: <https://bountyvault.quest> (reads and signs on Gno.land mainnet, `gnoland-1`)
 - Mainnet realm: [`gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault`](https://gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault) (`gnoland-1`), submitted on
-  13 December 2026. It opens once the chain's package approver enables it ([status](https://gpas.gno.land)).
+  13 December 2026 and enabled (state `live`, checked on 15 December 2026).
 - New here? [Quick start](docs/quickstart.md)
 - Demo video: <https://youtu.be/1bXWriF2JyM> (recorded on a local test chain, before the Onyx deployment)
 - Hackathon entry: <https://dorahacks.io/build/53727>
 - Testnet realm: [`gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault`](https://onyx.testnets.gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault) on Onyx (`onyx-1`)
 
-## Check it on chain (read only, Onyx testnet)
+## Check it on chain (read only)
 
-- In GnoWeb: [the board](https://onyx.testnets.gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault), [a paid bounty](https://onyx.testnets.gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault:bounty/1), [money rules](https://onyx.testnets.gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault:rules)
+- On mainnet: [the board](https://gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault), [money rules](https://gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault:rules)
+- On the Onyx testnet, in GnoWeb: [the board](https://onyx.testnets.gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault), [a paid bounty](https://onyx.testnets.gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault:bounty/1), [money rules](https://onyx.testnets.gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault:rules)
 - Read functions that return JSON: `GetBounty`, `ListBounties`, `ListByAccount`, `ListApplications`, `GetActivity`, `Stats`
 
 ```bash
+gnokey query vm/qeval -data "gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault.Stats()" -remote https://rpc.gno.land:443
+# the same on the Onyx testnet:
 gnokey query vm/qeval -data "gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx/bountyvault.Stats()" -remote https://rpc.onyx.testnets.gno.land:443
 ```
 
-## Status (13 December 2026)
+## Status (15 December 2026)
 
 | Part | State |
 |---|---|
@@ -36,7 +39,7 @@ gnokey query vm/qeval -data "gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx
 | Local chain, end to end with signed transactions | 29 of 29 checks pass ([report](docs/local-e2e-report.md)). |
 | Web app `web/` | Done, desktop and phone. 17 unit tests pass. |
 | Onyx testnet deployment | Published on 8 December ([record](docs/mcp-demo.md)). |
-| Gno.land mainnet deployment | Submitted on 13 December; waiting for the chain's package approver. |
+| Gno.land mainnet deployment | Submitted on 13 December; enabled by the package approver (checked on 15 December). The site uses it. No bounty has been posted there yet. |
 | Adena wallet | Post, apply, assign, submit, accept and cancel signed with the real extension on Onyx ([record](docs/mcp-demo.md#run-on-onyx-8-december-2026)). Disputes and deadline settlements ran in local tests only. |
 | gnomcp | **Not run.** [Setup and CLI fallback](docs/mcp-demo.md). |
 
