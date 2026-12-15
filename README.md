@@ -39,7 +39,7 @@ gnokey query vm/qeval -data "gno.land/r/g1kkhdtmwq825czwwhw34f5ws3h69qhv42rfj2cx
 | Local chain, end to end with signed transactions | 29 of 29 checks pass ([report](docs/local-e2e-report.md)). |
 | Web app `web/` | Done, desktop and phone. 17 unit tests pass. |
 | Onyx testnet deployment | Published on 8 December ([record](docs/mcp-demo.md)). |
-| Gno.land mainnet deployment | Submitted on 13 December; enabled by the package approver (checked on 15 December). The site uses it. No bounty has been posted there yet. |
+| Gno.land mainnet deployment | Submitted on 13 December; enabled by the package approver (checked on 15 December). The site uses it. Demo bounty No. 1 (0.1 GNOT held in escrow) was posted there on 15 December. |
 | Adena wallet | Post, apply, assign, submit, accept and cancel signed with the real extension on Onyx ([record](docs/mcp-demo.md#run-on-onyx-8-december-2026)). Disputes and deadline settlements ran in local tests only. |
 | gnomcp | **Not run.** [Setup and CLI fallback](docs/mcp-demo.md). |
 
